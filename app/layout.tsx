@@ -16,6 +16,7 @@ import '@fontsource/oswald/700.css';
 import '@fontsource/montserrat/800.css';
 import '@fontsource/exo-2/800.css';
 
+
 import './globals.css';
 
 export const metadata: Metadata = {
