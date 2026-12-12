@@ -1,0 +1,36 @@
+# Залежності та збірка
+node_modules
+.next
+out
+build
+coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# Секрети: усі .env-файли, крім шаблону без ключів
+.env*
+!.env.example
+*.pem
+
+# Vercel і Supabase CLI
+.vercel
+supabase/.temp
+supabase/.branches
+
+# Логи
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Системні файли Windows / macOS і редакторів
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+
+# Тимчасові файли зі списками
+files.txt
+git-status.txt
