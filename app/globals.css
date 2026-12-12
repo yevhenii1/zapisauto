@@ -2,8 +2,8 @@
 :root {
   --bg: #E9ECEE; --ink: #16191C; --muted: #5A626A; --surface: #FFFFFF; --line: #D2D7DB;
   --primary: #F2B705; --on-primary: #16191C; --ok: #2E7D4F; --warn: #B26A00; --bad: #C62828;
-  --display: var(--font-display), system-ui, sans-serif;
-  --body: var(--font-body), system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Rubik', system-ui, sans-serif;
+  --body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root { --bg: #1C2024; --ink: #EEF0F2; --muted: #A2AAB2; --surface: #262B30; --line: #3A4148;

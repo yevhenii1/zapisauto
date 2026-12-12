@@ -14,10 +14,9 @@ const pl = {
   hintServices: 'Usługi, które klienci widzą na Twojej stronie rezerwacji.',
   hintHours: 'Godziny pracy, dni wolne i zasady rezerwacji.',
   hintLook: 'Nazwa, kontakt, logo i kolory Twojej strony.',
+  navShare: 'QR i link', navShareShort: 'QR i link',
+  hintShare: 'Link do Twojej strony rezerwacji i kod QR do druku. Udostępnij go klientom.',
   soon: 'Ten dział pojawi się w następnym kroku.',
-  back: 'Wróć', home: 'Strona główna', retry: 'Spróbuj ponownie',
-  notFoundT: 'Nie znaleziono strony', notFoundP: 'Sprawdź adres albo zapytaj warsztat o aktualny link do rezerwacji.',
-  errorT: 'Coś poszło nie tak', errorP: 'Strona nie wczytała się poprawnie. Spróbuj ponownie albo wróć.',
   logout: 'Wyloguj',
   // Rezerwacje
   addBooking: '+ Rezerwacja', addBlock: '+ Zablokuj godziny', refresh: 'Odśwież', loading: 'Ładowanie…',
@@ -37,16 +36,20 @@ const pl = {
   errRequired: 'Wpisz imię i telefon (co najmniej 9 cyfr).',
   errTime: 'Godzina „do” musi być późniejsza niż „od”.',
   errGeneric: 'Nie udało się zapisać. Sprawdź internet i spróbuj ponownie.',
-
-    // Usługi
+  gridHint: 'Kliknij zajętą godzinę, aby otworzyć czat klienta, a wolną — aby dodać rezerwację.',
+  ocTitle: 'Wiadomości', until: 'do', ocClose: 'Zamknij', ocBack: 'Wstecz', ocEmpty: 'Na razie nie ma wiadomości od klientów.',
+  ocYou: 'Ty:', ocHasBooking: 'Ma rezerwację', ocNoBooking: 'Bez rezerwacji · nowe pytanie', ocCall: 'Zadzwoń',
+  ocNotBooked: 'Jeszcze nie zarezerwowany', ocNotBookedHint: 'Umówiliście się — zapisz jednym kliknięciem', ocBook: '+ Zapisz',
+  ocPh: 'Odpowiedź…', ocSend: 'Wyślij', ocChat: 'Czat', ocNoChat: 'Zapisany telefonicznie — czatu nie ma',
+  // Usługi
   svcAdd: '+ Dodaj usługę', svcNew: 'Nowa usługa', svcEdit: 'Edytuj usługę', edit: 'Edytuj',
   svcName: 'Nazwa usługi', svcDur: 'Czas trwania', svcPrice: 'Cena od (zł)', svcPriceHint: 'Zostaw puste, jeśli cena zależy od auta.',
   svcParts: 'Pytaj klienta, kto kupuje części', svcPartsHint: 'Np. wymiana oleju, klocków. Przy myciu czy diagnostyce nie jest potrzebne.',
   hide: 'Ukryj', show: 'Pokaż', hidden: 'Ukryta', withParts: 'pyta o części', from_: 'od', min: 'min', h: 'godz.',
   moveUp: 'Wyżej', moveDown: 'Niżej', noSvcYet: 'Nie masz jeszcze usług. Dodaj pierwszą, a pojawi się na stronie rezerwacji.',
   svcNote: 'Ukrytych usług klienci nie widzą, ale stare rezerwacje zostają. Kolejność tutaj = kolejność na Twojej stronie.',
-
-    // Grafik
+  errName: 'Wpisz nazwę usługi (co najmniej 2 znaki).',
+  // Grafik
   weekT: 'Godziny pracy', weekHint: 'Odznacz dzień, w który warsztat jest zamknięty.', closedLbl: 'zamknięte',
   saved: 'Zapisano', errHours: 'Godzina zamknięcia musi być późniejsza niż otwarcia.',
   rulesT: 'Zasady rezerwacji',
@@ -58,61 +61,37 @@ const pl = {
   addDayOff: '+ Dodaj dni wolne', newDayOff: 'Nowe dni wolne', dateFrom: 'Od dnia', dateTo: 'Do dnia',
   noDaysOff: 'Brak zaplanowanych dni wolnych.', offDefault: 'Urlop', errDates: 'Wybierz daty: „do dnia” nie może być wcześniej niż „od dnia”.',
   holidaysT: 'Święta państwowe', holidaysHint: 'W święta warsztat jest zamknięty. Zaznacz, jeśli tego dnia pracujecie.', weWork: 'Pracujemy',
-  errName: 'Wpisz nazwę usługi (co najmniej 2 znaki).',
-
-    // Wygląd
-  infoT: 'Dane warsztatu', shopName: 'Nazwa warsztatu', address: 'Adres', shopPhone: 'Telefon warsztatu',
-    bizType: 'Rodzaj działalności', city: 'Miasto',
+  // Wygląd
+  infoT: 'Dane warsztatu',
+  bizType: 'Rodzaj działalności', city: 'Miasto',
   biz_sto: 'Warsztat samochodowy', biz_tires: 'Wulkanizacja', biz_wash: 'Myjnia', biz_detailing: 'Detailing', biz_diagnostics: 'Diagnostyka',
+  shopName: 'Nazwa warsztatu', address: 'Adres', shopPhone: 'Telefon warsztatu',
   mapsLink: 'Link do Google Maps', mapsHint: 'Opcjonalnie. Wklej link do swojej wizytówki, jeśli nawigacja źle znajduje adres.',
   errMaps: 'Link musi zaczynać się od https://', errShopName: 'Wpisz nazwę warsztatu (co najmniej 2 znaki).',
   logoT: 'Logo', logoHint: 'Kwadratowe logo lub zdjęcie (PNG, JPG). Pojawi się na stronie i jako ikona na telefonie klienta.',
   upload: 'Wgraj logo', changeLogo: 'Zmień logo', uploading: 'Wgrywam…', removeLogo: 'Usuń logo',
   errLogo: 'Nie udało się wgrać logo. Spróbuj innego pliku.',
-    lbOpen: 'Stwórz logo', lbEmblem: 'Znak', lbPick: 'Wybierz wariant', lbMore: 'Inne warianty', lbSave: 'Zapisz logo',
+  lbOpen: 'Stwórz logo', lbEmblem: 'Znak', lbPick: 'Wybierz wariant', lbMore: 'Inne warianty', lbSave: 'Zapisz logo',
   lbHint: 'Ikona trafi na stronę i na telefon klienta, a czcionka — do nazwy warsztatu.',
-  
-    coverT: 'Zdjęcie w nagłówku', coverUpload: 'Wgraj zdjęcie', coverChange: 'Zmień zdjęcie', coverRemove: 'Usuń zdjęcie',
+  coverT: 'Zdjęcie w nagłówku', coverUpload: 'Wgraj zdjęcie', coverChange: 'Zmień zdjęcie', coverRemove: 'Usuń zdjęcie',
   coverEmpty: 'Brak zdjęcia', coverHint: 'Zdjęcie warsztatu, bramy lub szyldu. Najlepiej poziome. Klienci zobaczą je na górze strony.',
   coverPosV: 'Przesuń w górę / w dół', coverPosH: 'Przesuń w lewo / w prawo', coverLook: 'Styl',
   look_natural: 'Naturalny', look_dark: 'Przyciemniony', look_brand: 'W kolorze marki', errCover: 'Nie udało się wgrać zdjęcia. Spróbuj innego pliku.',
-
-    aiOr: 'albo z pomocą AI', aiGenerate: 'Wygeneruj tło (AI)', aiEnhance: 'Popraw to zdjęcie z AI', aiBusy: 'AI tworzy… 10–30 sekund',
-  aiUsage: 'Wykorzystano w tym miesiącu:', aiApply: 'Ustaw to tło', errAi: 'AI nie zdołało stworzyć obrazu. Spróbuj ponownie za chwilę.',
-   aiLast: 'Ostatnie warianty AI — możesz przełączać się między nimi w każdej chwili', aiIsLive: 'To tło jest teraz na stronie',
+  aiOr: 'albo z pomocą AI', aiGenerate: 'Wygeneruj tło (AI)', aiEnhance: 'Popraw to zdjęcie z AI', aiBusy: 'AI tworzy… 10–30 sekund',
+  aiUsage: 'Wykorzystano w tym miesiącu:', aiApply: 'Ustaw to tło', aiLast: 'Ostatnie warianty AI — możesz przełączać się między nimi w każdej chwili', aiIsLive: 'To tło jest teraz na stronie', errAi: 'AI nie zdołało stworzyć obrazu. Spróbuj ponownie za chwilę.',
   errAiQuota: 'Limit generowań na ten miesiąc wyczerpany.', errAiBusy: 'Poprzednie generowanie jeszcze trwa. Poczekaj chwilę.', errAiDaily: 'AI jest teraz przeciążone. Spróbuj jutro.',
-
-  colorsT: 'Kolory', btnColor: 'Kolor przycisków', bgColor: 'Kolor tła', auto: 'Automatyczny', own: 'Własny',
-  previewT: 'Podgląd', previewBtn: 'Zarezerwuj termin',
-
-    seasonT: 'Sezon', season_off: 'Wyłączony', season_auto: 'Automatycznie', season_winter: 'Zima', season_spring: 'Wiosna', season_summer: 'Lato', season_autumn: 'Jesień',
+  colorsT: 'Kolory', naturalT: 'Naturalne',
+  seasonT: 'Sezon', season_off: 'Wyłączony', season_auto: 'Automatycznie', season_winter: 'Zima', season_spring: 'Wiosna', season_summer: 'Lato', season_autumn: 'Jesień',
   seasonNow: 'Teraz według kalendarza:', seasonAutoHint: 'Sezon zmieni się sam 1 grudnia, 1 marca, 1 czerwca i 1 września.',
   seasonSvc: 'Usługa sezonu', seasonSvcNone: 'Bez wyróżnionej usługi', seasonSvcHint: 'Będzie pierwsza na liście z oznaczeniem „Sezon”, np. zimą — wymiana opon na zimowe.',
-
+  btnColor: 'Kolor przycisków', bgColor: 'Kolor tła', auto: 'Automatyczny', own: 'Własny',
+  previewT: 'Podgląd', previewBtn: 'Zarezerwuj termin',
   autoT: 'Dobierz automatycznie', fromLogo: 'Z logo', fromPhoto: 'Ze zdjęcia', foundColors: 'Znalezione kolory:',
   themeLight: 'Jasny', themeDark: 'Ciemny', themeBold: 'Wyrazisty', errImage: 'Nie udało się odczytać kolorów z obrazka.',
   autoHint: 'Wybierz motyw — kolory od razu pojawią się niżej. Potem kliknij „Zapisz”.',
-
   qrT: 'Kod QR i link', qrHint: 'Wydrukuj i powieś przy kasie lub na drzwiach. Klient skanuje telefonem i od razu się zapisuje.',
   downloadQr: 'Pobierz QR (PNG)', copyLink: 'Kopiuj link', copied: 'Skopiowano', openPage: 'Otwórz stronę',
   accountT: 'Konto',
-
-  gridHint: 'Kliknij zajętą godzinę, aby otworzyć czat klienta, a wolną — aby dodać rezerwację.',
-  ocTitle: 'Wiadomości', until: 'do', ocClose: 'Zamknij', ocBack: 'Wstecz', ocEmpty: 'Na razie nie ma wiadomości od klientów.',
-  ocYou: 'Ty:', ocHasBooking: 'Ma rezerwację', ocNoBooking: 'Bez rezerwacji · nowe pytanie', ocCall: 'Zadzwoń',
-  ocNotBooked: 'Jeszcze nie zarezerwowany', ocNotBookedHint: 'Umówiliście się — zapisz jednym kliknięciem', ocBook: '+ Zapisz',
-  ocPh: 'Odpowiedź…', ocSend: 'Wyślij', ocChat: 'Czat', ocNoChat: 'Zapisany telefonicznie — czatu nie ma',
-
-  navShare: 'QR i link', navShareShort: 'QR i link',
-  hintShare: 'Link do Twojej strony rezerwacji i kod QR do druku. Udostępnij go klientom.',
-
-    chatOpen: 'Czat z warsztatem', chatTip: 'Masz pytanie? Napisz do nas', chatReply: 'Odpowiadamy zwykle w ciągu godziny',
-  chatClose: 'Zamknij', chatAbout: 'Dotyczy wizyty:', chatSend: 'Wyślij', chatPh: 'Napisz wiadomość…',
-  chatHello: 'Napisz pytanie — odpowiemy tutaj. Możesz zamknąć stronę, wiadomość nie zginie.',
-  chatQ1: 'Czy macie wolny termin dziś?', chatQ2: 'Ile to będzie kosztować?', chatQ3: 'Jak do was dojechać?',
-  chatWho: 'Przy pierwszej wiadomości: jak się do Ciebie zwracać?',
-  chatRodo: 'Zgadzam się na przetwarzanie moich danych w celu odpowiedzi na wiadomość (RODO).',
-  chatErr: 'Nie udało się wysłać. Spróbuj ponownie.', chatRate: 'Za dużo wiadomości naraz. Poczekaj chwilę.',
 };
 type Dict = typeof pl;
 
@@ -128,10 +107,9 @@ const uk: Dict = {
   hintServices: 'Послуги, які клієнти бачать на вашій сторінці запису.',
   hintHours: 'Години роботи, вихідні та правила запису.',
   hintLook: 'Назва, контакти, логотип і кольори вашої сторінки.',
+  navShare: 'QR і посилання', navShareShort: 'QR-код',
+  hintShare: 'Посилання на вашу сторінку запису і QR-код для друку. Поділіться ним з клієнтами.',
   soon: 'Цей розділ з’явиться на наступному етапі.',
-  back: 'Назад', home: 'На головну', retry: 'Спробувати ще раз',
-  notFoundT: 'Сторінку не знайдено', notFoundP: 'Перевірте адресу або попросіть у СТО актуальне посилання на запис.',
-  errorT: 'Щось пішло не так', errorP: 'Сторінка не завантажилася. Спробуйте ще раз або поверніться назад.',
   logout: 'Вийти',
   // Записи
   addBooking: '+ Запис', addBlock: '+ Заблокувати години', refresh: 'Оновити', loading: 'Завантаження…',
@@ -151,8 +129,12 @@ const uk: Dict = {
   errRequired: 'Введіть ім’я і телефон (щонайменше 9 цифр).',
   errTime: 'Час «до» має бути пізніше, ніж «від».',
   errGeneric: 'Не вдалося зберегти. Перевірте інтернет і спробуйте ще раз.',
-
-    // Послуги
+  gridHint: 'Натисніть на зайняту годину, щоб відкрити чат клієнта, на вільну — щоб додати запис.',
+  ocTitle: 'Повідомлення', until: 'до', ocClose: 'Закрити', ocBack: 'Назад', ocEmpty: 'Поки немає повідомлень від клієнтів.',
+  ocYou: 'Ви:', ocHasBooking: 'Є запис', ocNoBooking: 'Без запису · нове питання', ocCall: 'Подзвонити',
+  ocNotBooked: 'Ще не записаний', ocNotBookedHint: 'Домовились — запишіть одним натисканням', ocBook: '+ Записати',
+  ocPh: 'Відповідь…', ocSend: 'Надіслати', ocChat: 'Чат', ocNoChat: 'Записаний по телефону, чату немає',
+  // Послуги
   svcAdd: '+ Додати послугу', svcNew: 'Нова послуга', svcEdit: 'Змінити послугу', edit: 'Змінити',
   svcName: 'Назва послуги', svcDur: 'Тривалість', svcPrice: 'Ціна від (zł)', svcPriceHint: 'Залиште порожнім, якщо ціна залежить від авто.',
   svcParts: 'Питати клієнта, хто купує запчастини', svcPartsHint: 'Напр. заміна оливи, колодок. Для мийки чи діагностики не потрібно.',
@@ -160,8 +142,7 @@ const uk: Dict = {
   moveUp: 'Вище', moveDown: 'Нижче', noSvcYet: 'Послуг ще немає. Додайте першу, і вона з’явиться на сторінці запису.',
   svcNote: 'Приховані послуги клієнти не бачать, але старі записи залишаються. Порядок тут = порядок на вашій сторінці.',
   errName: 'Введіть назву послуги (щонайменше 2 символи).',
-
-    // Графік
+  // Графік
   weekT: 'Години роботи', weekHint: 'Зніміть позначку з дня, коли СТО зачинене.', closedLbl: 'зачинено',
   saved: 'Збережено', errHours: 'Час закриття має бути пізніше, ніж відкриття.',
   rulesT: 'Правила запису',
@@ -173,60 +154,37 @@ const uk: Dict = {
   addDayOff: '+ Додати вихідні', newDayOff: 'Нові вихідні', dateFrom: 'З дня', dateTo: 'По день',
   noDaysOff: 'Запланованих вихідних немає.', offDefault: 'Відпустка', errDates: 'Оберіть дати: «по день» не може бути раніше, ніж «з дня».',
   holidaysT: 'Державні свята', holidaysHint: 'У свята СТО зачинене. Позначте, якщо цього дня працюєте.', weWork: 'Працюємо',
-
-    // Вигляд
-  infoT: 'Дані СТО', shopName: 'Назва СТО', address: 'Адреса', shopPhone: 'Телефон СТО',
-    bizType: 'Тип бізнесу', city: 'Місто',
+  // Вигляд
+  infoT: 'Дані СТО',
+  bizType: 'Тип бізнесу', city: 'Місто',
   biz_sto: 'СТО / механіка', biz_tires: 'Шиномонтаж', biz_wash: 'Автомийка', biz_detailing: 'Детейлінг', biz_diagnostics: 'Діагностика',
+  shopName: 'Назва СТО', address: 'Адреса', shopPhone: 'Телефон СТО',
   mapsLink: 'Посилання на Google Maps', mapsHint: 'Необов’язково. Вставте посилання на свою картку, якщо навігатор неточно знаходить адресу.',
   errMaps: 'Посилання має починатися з https://', errShopName: 'Введіть назву СТО (щонайменше 2 символи).',
   logoT: 'Логотип', logoHint: 'Квадратний логотип або фото (PNG, JPG). З’явиться на сторінці й як іконка на телефоні клієнта.',
   upload: 'Завантажити логотип', changeLogo: 'Змінити логотип', uploading: 'Завантажую…', removeLogo: 'Видалити логотип',
   errLogo: 'Не вдалося завантажити логотип. Спробуйте інший файл.',
-    lbOpen: 'Створити логотип', lbEmblem: 'Значок', lbPick: 'Оберіть варіант', lbMore: 'Інші варіанти', lbSave: 'Зберегти логотип',
+  lbOpen: 'Створити логотип', lbEmblem: 'Значок', lbPick: 'Оберіть варіант', lbMore: 'Інші варіанти', lbSave: 'Зберегти логотип',
   lbHint: 'Іконка з’явиться на сторінці й на телефоні клієнта, а шрифт — у назві майстерні.',
-
-    coverT: 'Фото в шапці', coverUpload: 'Завантажити фото', coverChange: 'Змінити фото', coverRemove: 'Прибрати фото',
+  coverT: 'Фото в шапці', coverUpload: 'Завантажити фото', coverChange: 'Змінити фото', coverRemove: 'Прибрати фото',
   coverEmpty: 'Фото немає', coverHint: 'Фото майстерні, воріт або вивіски. Краще горизонтальне. Клієнти побачать його вгорі сторінки.',
   coverPosV: 'Посунути вгору / вниз', coverPosH: 'Посунути вліво / вправо', coverLook: 'Стиль',
   look_natural: 'Природний', look_dark: 'Затемнений', look_brand: 'У кольорі бренду', errCover: 'Не вдалося завантажити фото. Спробуйте інший файл.',
-
-    aiOr: 'або за допомогою ШІ', aiGenerate: 'Згенерувати фон (ШІ)', aiEnhance: 'Покращити це фото з ШІ', aiBusy: 'ШІ малює… 10–30 секунд',
-  aiUsage: 'Використано цього місяця:', aiApply: 'Поставити цей фон', errAi: 'ШІ не вдалося створити картинку. Спробуйте ще раз трохи пізніше.',
-   aiLast: 'Останні варіанти ШІ — між ними можна перемикатися будь-коли', aiIsLive: 'Цей фон зараз на сторінці',
+  aiOr: 'або за допомогою ШІ', aiGenerate: 'Згенерувати фон (ШІ)', aiEnhance: 'Покращити це фото з ШІ', aiBusy: 'ШІ малює… 10–30 секунд',
+  aiUsage: 'Використано цього місяця:', aiApply: 'Поставити цей фон', aiLast: 'Останні варіанти ШІ — між ними можна перемикатися будь-коли', aiIsLive: 'Цей фон зараз на сторінці', errAi: 'ШІ не вдалося створити картинку. Спробуйте ще раз трохи пізніше.',
   errAiQuota: 'Ліміт генерацій на цей місяць вичерпано.', errAiBusy: 'Попередня генерація ще триває. Зачекайте хвилинку.', errAiDaily: 'ШІ зараз перевантажений. Спробуйте завтра.',
-
-  colorsT: 'Кольори', btnColor: 'Колір кнопок', bgColor: 'Колір фону', auto: 'Автоматичний', own: 'Свій',
-  previewT: 'Попередній перегляд', previewBtn: 'Записатися',
-
-    seasonT: 'Сезон', season_off: 'Вимкнено', season_auto: 'Автоматично', season_winter: 'Зима', season_spring: 'Весна', season_summer: 'Літо', season_autumn: 'Осінь',
+  colorsT: 'Кольори', naturalT: 'Природні',
+  seasonT: 'Сезон', season_off: 'Вимкнено', season_auto: 'Автоматично', season_winter: 'Зима', season_spring: 'Весна', season_summer: 'Літо', season_autumn: 'Осінь',
   seasonNow: 'Зараз за календарем:', seasonAutoHint: 'Сезон зміниться сам 1 грудня, 1 березня, 1 червня й 1 вересня.',
   seasonSvc: 'Послуга сезону', seasonSvcNone: 'Без виділеної послуги', seasonSvcHint: 'Буде першою в списку з позначкою «Сезон», наприклад, взимку — заміна шин на зимові.',
-
+  btnColor: 'Колір кнопок', bgColor: 'Колір фону', auto: 'Автоматичний', own: 'Свій',
+  previewT: 'Попередній перегляд', previewBtn: 'Записатися',
   autoT: 'Підібрати автоматично', fromLogo: 'З логотипа', fromPhoto: 'З фото', foundColors: 'Знайдені кольори:',
   themeLight: 'Світлий', themeDark: 'Темний', themeBold: 'Яскравий', errImage: 'Не вдалося прочитати кольори з картинки.',
   autoHint: 'Оберіть тему — кольори одразу підставляться нижче. Потім натисніть «Зберегти».',
-
   qrT: 'QR-код і посилання', qrHint: 'Роздрукуйте й повісьте біля каси чи на дверях. Клієнт сканує телефоном і одразу записується.',
   downloadQr: 'Завантажити QR (PNG)', copyLink: 'Копіювати посилання', copied: 'Скопійовано', openPage: 'Відкрити сторінку',
   accountT: 'Акаунт',
-
-  gridHint: 'Натисніть на зайняту годину, щоб відкрити чат клієнта, на вільну — щоб додати запис.',
-  ocTitle: 'Повідомлення', until: 'до',  ocClose: 'Закрити', ocBack: 'Назад', ocEmpty: 'Поки немає повідомлень від клієнтів.',
-  ocYou: 'Ви:', ocHasBooking: 'Є запис', ocNoBooking: 'Без запису · нове питання', ocCall: 'Подзвонити',
-  ocNotBooked: 'Ще не записаний', ocNotBookedHint: 'Домовились — запишіть одним натисканням', ocBook: '+ Записати',
-  ocPh: 'Відповідь…', ocSend: 'Надіслати', ocChat: 'Чат', ocNoChat: 'Записаний по телефону, чату немає',
-
-  navShare: 'QR і посилання', navShareShort: 'QR-код',
-  hintShare: 'Посилання на вашу сторінку запису і QR-код для друку. Поділіться ним з клієнтами.',
-
-    chatOpen: 'Чат з майстернею', chatTip: 'Є питання? Напишіть нам', chatReply: 'Зазвичай відповідаємо протягом години',
-  chatClose: 'Закрити', chatAbout: 'Щодо візиту:', chatSend: 'Надіслати', chatPh: 'Напишіть повідомлення…',
-  chatHello: 'Напишіть питання — ми відповімо тут. Можна закрити сторінку, повідомлення не загубиться.',
-  chatQ1: 'Чи є вільний час сьогодні?', chatQ2: 'Скільки це коштуватиме?', chatQ3: 'Як до вас доїхати?',
-  chatWho: 'Для першого повідомлення: як до вас звертатися?',
-  chatRodo: 'Погоджуюся на обробку моїх даних, щоб отримати відповідь (RODO).',
-  chatErr: 'Не вдалося надіслати. Спробуйте ще раз.', chatRate: 'Забагато повідомлень підряд. Зачекайте трохи.',
 };
 
 const ru: Dict = {
@@ -241,10 +199,9 @@ const ru: Dict = {
   hintServices: 'Услуги, которые клиенты видят на вашей странице записи.',
   hintHours: 'Часы работы, выходные и правила записи.',
   hintLook: 'Название, контакты, логотип и цвета вашей страницы.',
+  navShare: 'QR и ссылка', navShareShort: 'QR-код',
+  hintShare: 'Ссылка на вашу страницу записи и QR-код для печати. Поделитесь ею с клиентами.',
   soon: 'Этот раздел появится на следующем этапе.',
-  back: 'Назад', home: 'На главную', retry: 'Попробовать ещё раз',
-  notFoundT: 'Страница не найдена', notFoundP: 'Проверьте адрес или попросите у СТО актуальную ссылку на запись.',
-  errorT: 'Что-то пошло не так', errorP: 'Страница не загрузилась. Попробуйте ещё раз или вернитесь назад.',
   logout: 'Выйти',
   // Записи
   addBooking: '+ Запись', addBlock: '+ Заблокировать время', refresh: 'Обновить', loading: 'Загрузка…',
@@ -264,8 +221,12 @@ const ru: Dict = {
   errRequired: 'Введите имя и телефон (минимум 9 цифр).',
   errTime: 'Время «до» должно быть позже, чем «с».',
   errGeneric: 'Не удалось сохранить. Проверьте интернет и попробуйте ещё раз.',
-
-    // Услуги
+  gridHint: 'Нажмите на занятый час, чтобы открыть чат клиента, на свободный — чтобы добавить запись.',
+  ocTitle: 'Сообщения', until: 'до', ocClose: 'Закрыть', ocBack: 'Назад', ocEmpty: 'Пока нет сообщений от клиентов.',
+  ocYou: 'Вы:', ocHasBooking: 'Есть запись', ocNoBooking: 'Без записи · новый вопрос', ocCall: 'Позвонить',
+  ocNotBooked: 'Ещё не записан', ocNotBookedHint: 'Договорились — запишите одним нажатием', ocBook: '+ Записать',
+  ocPh: 'Ответ…', ocSend: 'Отправить', ocChat: 'Чат', ocNoChat: 'Записан по телефону, чата нет',
+  // Услуги
   svcAdd: '+ Добавить услугу', svcNew: 'Новая услуга', svcEdit: 'Изменить услугу', edit: 'Изменить',
   svcName: 'Название услуги', svcDur: 'Длительность', svcPrice: 'Цена от (zł)', svcPriceHint: 'Оставьте пустым, если цена зависит от авто.',
   svcParts: 'Спрашивать клиента, кто покупает запчасти', svcPartsHint: 'Напр. замена масла, колодок. Для мойки или диагностики не нужно.',
@@ -273,8 +234,7 @@ const ru: Dict = {
   moveUp: 'Выше', moveDown: 'Ниже', noSvcYet: 'Услуг пока нет. Добавьте первую, и она появится на странице записи.',
   svcNote: 'Скрытые услуги клиенты не видят, но старые записи остаются. Порядок здесь = порядок на вашей странице.',
   errName: 'Введите название услуги (минимум 2 символа).',
-
-    // График
+  // График
   weekT: 'Часы работы', weekHint: 'Снимите отметку с дня, когда СТО закрыто.', closedLbl: 'закрыто',
   saved: 'Сохранено', errHours: 'Время закрытия должно быть позже времени открытия.',
   rulesT: 'Правила записи',
@@ -286,60 +246,37 @@ const ru: Dict = {
   addDayOff: '+ Добавить выходные', newDayOff: 'Новые выходные', dateFrom: 'С', dateTo: 'По',
   noDaysOff: 'Запланированных выходных нет.', offDefault: 'Отпуск', errDates: 'Выберите даты: «по» не может быть раньше, чем «с».',
   holidaysT: 'Государственные праздники', holidaysHint: 'В праздники СТО закрыто. Отметьте, если в этот день работаете.', weWork: 'Работаем',
-
-    // Вид
-  infoT: 'Данные СТО', shopName: 'Название СТО', address: 'Адрес', shopPhone: 'Телефон СТО',
-    bizType: 'Тип бизнеса', city: 'Город',
+  // Вид
+  infoT: 'Данные СТО',
+  bizType: 'Тип бизнеса', city: 'Город',
   biz_sto: 'СТО / механика', biz_tires: 'Шиномонтаж', biz_wash: 'Автомойка', biz_detailing: 'Детейлинг', biz_diagnostics: 'Диагностика',
+  shopName: 'Название СТО', address: 'Адрес', shopPhone: 'Телефон СТО',
   mapsLink: 'Ссылка на Google Maps', mapsHint: 'Необязательно. Вставьте ссылку на свою карточку, если навигатор неточно находит адрес.',
   errMaps: 'Ссылка должна начинаться с https://', errShopName: 'Введите название СТО (минимум 2 символа).',
   logoT: 'Логотип', logoHint: 'Квадратный логотип или фото (PNG, JPG). Появится на странице и как иконка на телефоне клиента.',
   upload: 'Загрузить логотип', changeLogo: 'Изменить логотип', uploading: 'Загружаю…', removeLogo: 'Удалить логотип',
   errLogo: 'Не удалось загрузить логотип. Попробуйте другой файл.',
-    lbOpen: 'Создать логотип', lbEmblem: 'Значок', lbPick: 'Выберите вариант', lbMore: 'Другие варианты', lbSave: 'Сохранить логотип',
+  lbOpen: 'Создать логотип', lbEmblem: 'Значок', lbPick: 'Выберите вариант', lbMore: 'Другие варианты', lbSave: 'Сохранить логотип',
   lbHint: 'Иконка появится на странице и на телефоне клиента, а шрифт — в названии мастерской.',
-  
-    coverT: 'Фото в шапке', coverUpload: 'Загрузить фото', coverChange: 'Сменить фото', coverRemove: 'Убрать фото',
+  coverT: 'Фото в шапке', coverUpload: 'Загрузить фото', coverChange: 'Сменить фото', coverRemove: 'Убрать фото',
   coverEmpty: 'Фото нет', coverHint: 'Фото мастерской, ворот или вывески. Лучше горизонтальное. Клиенты увидят его вверху страницы.',
   coverPosV: 'Сдвинуть вверх / вниз', coverPosH: 'Сдвинуть влево / вправо', coverLook: 'Стиль',
   look_natural: 'Естественный', look_dark: 'Затемнённый', look_brand: 'В цвете бренда', errCover: 'Не удалось загрузить фото. Попробуйте другой файл.',
-
-    aiOr: 'или с помощью ИИ', aiGenerate: 'Сгенерировать фон (ИИ)', aiEnhance: 'Улучшить это фото с ИИ', aiBusy: 'ИИ рисует… 10–30 секунд',
-  aiUsage: 'Использовано в этом месяце:', aiApply: 'Поставить этот фон', errAi: 'ИИ не удалось создать картинку. Попробуйте ещё раз чуть позже.',
-   aiLast: 'Последние варианты ИИ — между ними можно переключаться в любой момент', aiIsLive: 'Этот фон сейчас на странице',
+  aiOr: 'или с помощью ИИ', aiGenerate: 'Сгенерировать фон (ИИ)', aiEnhance: 'Улучшить это фото с ИИ', aiBusy: 'ИИ рисует… 10–30 секунд',
+  aiUsage: 'Использовано в этом месяце:', aiApply: 'Поставить этот фон', aiLast: 'Последние варианты ИИ — между ними можно переключаться в любой момент', aiIsLive: 'Этот фон сейчас на странице', errAi: 'ИИ не удалось создать картинку. Попробуйте ещё раз чуть позже.',
   errAiQuota: 'Лимит генераций на этот месяц исчерпан.', errAiBusy: 'Предыдущая генерация ещё идёт. Подождите минутку.', errAiDaily: 'ИИ сейчас перегружен. Попробуйте завтра.',
-  
-  colorsT: 'Цвета', btnColor: 'Цвет кнопок', bgColor: 'Цвет фона', auto: 'Автоматический', own: 'Свой',
-  previewT: 'Предпросмотр', previewBtn: 'Записаться',
-
-    seasonT: 'Сезон', season_off: 'Выключено', season_auto: 'Автоматически', season_winter: 'Зима', season_spring: 'Весна', season_summer: 'Лето', season_autumn: 'Осень',
+  colorsT: 'Цвета', naturalT: 'Природные',
+  seasonT: 'Сезон', season_off: 'Выключено', season_auto: 'Автоматически', season_winter: 'Зима', season_spring: 'Весна', season_summer: 'Лето', season_autumn: 'Осень',
   seasonNow: 'Сейчас по календарю:', seasonAutoHint: 'Сезон сменится сам 1 декабря, 1 марта, 1 июня и 1 сентября.',
   seasonSvc: 'Услуга сезона', seasonSvcNone: 'Без выделенной услуги', seasonSvcHint: 'Будет первой в списке с пометкой «Сезон», например, зимой — замена шин на зимние.',
-
+  btnColor: 'Цвет кнопок', bgColor: 'Цвет фона', auto: 'Автоматический', own: 'Свой',
+  previewT: 'Предпросмотр', previewBtn: 'Записаться',
   autoT: 'Подобрать автоматически', fromLogo: 'Из логотипа', fromPhoto: 'Из фото', foundColors: 'Найденные цвета:',
   themeLight: 'Светлая', themeDark: 'Тёмная', themeBold: 'Яркая', errImage: 'Не удалось прочитать цвета с картинки.',
   autoHint: 'Выберите тему — цвета сразу подставятся ниже. Потом нажмите «Сохранить».',
-
   qrT: 'QR-код и ссылка', qrHint: 'Распечатайте и повесьте у кассы или на двери. Клиент сканирует телефоном и сразу записывается.',
   downloadQr: 'Скачать QR (PNG)', copyLink: 'Копировать ссылку', copied: 'Скопировано', openPage: 'Открыть страницу',
   accountT: 'Аккаунт',
-
-  gridHint: 'Нажмите на занятый час, чтобы открыть чат клиента, на свободный — чтобы добавить запись.',
-  ocTitle: 'Сообщения', until: 'до',ocClose: 'Закрыть', ocBack: 'Назад', ocEmpty: 'Пока нет сообщений от клиентов.',
-  ocYou: 'Вы:', ocHasBooking: 'Есть запись', ocNoBooking: 'Без записи · новый вопрос', ocCall: 'Позвонить',
-  ocNotBooked: 'Ещё не записан', ocNotBookedHint: 'Договорились — запишите одним нажатием', ocBook: '+ Записать',
-  ocPh: 'Ответ…', ocSend: 'Отправить', ocChat: 'Чат', ocNoChat: 'Записан по телефону, чата нет',
-
-  navShare: 'QR и ссылка', navShareShort: 'QR-код',
-  hintShare: 'Ссылка на вашу страницу записи и QR-код для печати. Поделитесь ею с клиентами.',
-
-    chatOpen: 'Чат с мастерской', chatTip: 'Есть вопрос? Напишите нам', chatReply: 'Обычно отвечаем в течение часа',
-  chatClose: 'Закрыть', chatAbout: 'По визиту:', chatSend: 'Отправить', chatPh: 'Напишите сообщение…',
-  chatHello: 'Напишите вопрос — мы ответим здесь. Можно закрыть страницу, сообщение не потеряется.',
-  chatQ1: 'Есть свободное время сегодня?', chatQ2: 'Сколько это будет стоить?', chatQ3: 'Как к вам доехать?',
-  chatWho: 'Для первого сообщения: как к вам обращаться?',
-  chatRodo: 'Согласен(на) на обработку моих данных, чтобы получить ответ (RODO).',
-  chatErr: 'Не удалось отправить. Попробуйте ещё раз.', chatRate: 'Слишком много сообщений подряд. Подождите немного.',
 };
 
 const DICTS = { pl, uk, ru };
