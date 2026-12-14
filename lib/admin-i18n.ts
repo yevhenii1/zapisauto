@@ -92,6 +92,12 @@ const pl = {
   qrT: 'Kod QR i link', qrHint: 'Wydrukuj i powieś przy kasie lub na drzwiach. Klient skanuje telefonem i od razu się zapisuje.',
   downloadQr: 'Pobierz QR (PNG)', copyLink: 'Kopiuj link', copied: 'Skopiowano', openPage: 'Otwórz stronę',
   accountT: 'Konto',
+
+  pushT: 'Powiadomienia o rezerwacjach i wiadomościach', pushP: 'Dostawaj powiadomienia na telefon, nawet gdy panel jest zamknięty.',
+  pushOn: 'Włącz', pushBusy: 'Włączam…', pushLater: 'Później', pushDone: 'Powiadomienia włączone na tym urządzeniu',
+  pushTest: 'Wyślij testowe', pushTestSent: 'Wysłano — sprawdź telefon.', pushErr: 'Nie udało się włączyć. Spróbuj ponownie.',
+  pushDenied: 'Powiadomienia są zablokowane w ustawieniach przeglądarki. Zezwól na nie dla tej strony i odśwież.',
+  pushIos: 'Na iPhonie powiadomienia działają tylko z ekranu głównego: „Udostępnij” → „Do ekranu początkowego”, otwórz ZapisAuto stamtąd i włącz powiadomienia.',
 };
 type Dict = typeof pl;
 
@@ -185,6 +191,12 @@ const uk: Dict = {
   qrT: 'QR-код і посилання', qrHint: 'Роздрукуйте й повісьте біля каси чи на дверях. Клієнт сканує телефоном і одразу записується.',
   downloadQr: 'Завантажити QR (PNG)', copyLink: 'Копіювати посилання', copied: 'Скопійовано', openPage: 'Відкрити сторінку',
   accountT: 'Акаунт',
+
+  pushT: 'Сповіщення про записи й повідомлення', pushP: 'Отримуйте сповіщення на телефон, навіть коли панель закрита.',
+  pushOn: 'Увімкнути', pushBusy: 'Вмикаю…', pushLater: 'Пізніше', pushDone: 'Сповіщення увімкнені на цьому пристрої',
+  pushTest: 'Надіслати тестове', pushTestSent: 'Надіслано — перевірте телефон.', pushErr: 'Не вдалося увімкнути. Спробуйте ще раз.',
+  pushDenied: 'Сповіщення заблоковані в налаштуваннях браузера. Дозвольте їх для цього сайту й оновіть сторінку.',
+  pushIos: 'На iPhone сповіщення працюють лише з головного екрана: «Поділитися» → «На початковий екран», відкрийте ZapisAuto звідти й увімкніть сповіщення.',
 };
 
 const ru: Dict = {
@@ -277,6 +289,12 @@ const ru: Dict = {
   qrT: 'QR-код и ссылка', qrHint: 'Распечатайте и повесьте у кассы или на двери. Клиент сканирует телефоном и сразу записывается.',
   downloadQr: 'Скачать QR (PNG)', copyLink: 'Копировать ссылку', copied: 'Скопировано', openPage: 'Открыть страницу',
   accountT: 'Аккаунт',
+
+  pushT: 'Уведомления о записях и сообщениях', pushP: 'Получайте уведомления на телефон, даже когда панель закрыта.',
+  pushOn: 'Включить', pushBusy: 'Включаю…', pushLater: 'Позже', pushDone: 'Уведомления включены на этом устройстве',
+  pushTest: 'Отправить тестовое', pushTestSent: 'Отправлено — проверьте телефон.', pushErr: 'Не удалось включить. Попробуйте ещё раз.',
+  pushDenied: 'Уведомления заблокированы в настройках браузера. Разрешите их для этого сайта и обновите страницу.',
+  pushIos: 'На iPhone уведомления работают только с главного экрана: «Поделиться» → «На экран „Домой“», откройте ZapisAuto оттуда и включите уведомления.',
 };
 
 const DICTS = { pl, uk, ru };

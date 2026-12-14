@@ -15,6 +15,7 @@ drop policy if exists "branding owner delete" on storage.objects;
 drop policy if exists "branding owner read"   on storage.objects;
 
 -- Таблиці (разом із їхніми політиками, тригерами й індексами)
+drop table if exists public.push_subscriptions cascade;
 drop table if exists public.messages       cascade;
 drop table if exists public.conversations  cascade;
 drop table if exists public.ai_generations cascade;
@@ -39,7 +40,7 @@ begin
                         'get_visit', 'cancel_visit', 'owner_create_booking', 'shop_defaults',
                         'shops_protect', 'ai_quota', 'ai_used', 'ai_usage', 'ai_start',
                         '_chat_post', 'chat_start', 'chat_open_visit', 'chat_link_booking', 'chat_send',
-                        'chat_get', 'chat_unread', 'owner_chat_send', 'owner_chat_read', 'owner_chat_for_booking', 'owner_chat_link')
+                        'chat_get', 'chat_unread', 'owner_chat_send', 'owner_chat_read', 'owner_chat_for_booking', 'owner_chat_link', 'owner_push_subscribe')
   loop
     execute 'drop function if exists ' || f.sig || ' cascade';
   end loop;

@@ -445,3 +445,13 @@ animation: skel 1.4s ease-in-out infinite; }
 .admin .dayTitle, .admin .subT, .admin h2 { font-weight: 700; }
 .admin .bkActs button, .admin .bkCall { font-size: 12.5px; padding: 7px 9px; }
 .admin .bk .meta a { font-weight: 500; color: var(--muted); }
+
+/* Плашка «Увімкнути сповіщення» */
+.pushBox { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; margin: -4px 0 16px; border-radius: 14px;
+           background: color-mix(in srgb, var(--primary) 12%, var(--surface)); border: 1px solid color-mix(in srgb, var(--primary) 40%, var(--line)); }
+.pushIco { font-size: 22px; line-height: 1.2; }
+.pushT { display: grid; gap: 4px; min-width: 0; }
+.pushT b { font-size: 15px; }
+.pushT small { color: var(--muted); font-size: 13px; line-height: 1.4; }
+.pushBtns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.pushBtns .pushOn { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }

@@ -1,3 +1,4 @@
+import type { Metadata, Viewport } from 'next';
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { themeVars } from '@/lib/format';
@@ -6,6 +7,16 @@ import { Onboarding } from './Onboarding';
 import { AdminShell } from './AdminShell';
 
 export const dynamic = 'force-dynamic';
+
+
+// Панель можна встановити на телефон як застосунок (потрібно для push-сповіщень на iPhone)
+export const metadata: Metadata = {
+  title: 'ZapisAuto — panel',
+  manifest: '/admin.webmanifest',
+  appleWebApp: { capable: true, title: 'ZapisAuto', statusBarStyle: 'black-translucent' },
+  icons: { apple: '/icons/admin-180.png' },
+};
+export const viewport: Viewport = { themeColor: '#16191C' };
 
 // Спільна обгортка всіх сторінок /admin/...
 // Немає входу → на /login. Немає майстерні → форма створення. Є → панель з меню.
