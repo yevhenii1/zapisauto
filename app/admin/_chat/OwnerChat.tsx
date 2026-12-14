@@ -58,6 +58,17 @@ export function OwnerChatProvider({ children }: { children: ReactNode }) {
     return () => { supabase.removeChannel(ch); clearInterval(id); };
   }, [supabase, shop.id, reload]);
 
+    // Відкрили панель із push-сповіщення (/admin?chat=…) — одразу показуємо цю розмову
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('chat');
+    if (!id) return;
+    setView({ conv: id, from: 'page' });
+    params.delete('chat');
+    const q = params.toString();
+    window.history.replaceState(null, '', window.location.pathname + (q ? `?${q}` : ''));
+  }, []);
+
   const byBooking = useMemo(
     () => Object.fromEntries(convs.filter((c) => c.booking_id).map((c) => [c.booking_id!, c])),
     [convs],

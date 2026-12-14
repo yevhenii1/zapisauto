@@ -14,12 +14,13 @@ export async function POST() {
   if (!shop) return NextResponse.json({ error: 'noshop' }, { status: 404 });
 
   try {
-    const res = await sendToShop(shop.id, {
+    const body = { pl: 'Powiadomienia działają!', uk: 'Сповіщення працюють!', ru: 'Уведомления работают!' };
+    const res = await sendToShop(shop.id, (lang) => ({
       title: `🔔 ${shop.name}`,
-      body: 'Сповіщення працюють! / Powiadomienia działają!',
+      body: body[lang],
       url: '/admin',
       tag: 'test',
-    });
+    }));
     return NextResponse.json(res);
   } catch (e) {
     console.error('[push] test', e);

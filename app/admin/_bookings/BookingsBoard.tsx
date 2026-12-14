@@ -41,6 +41,18 @@ export function BookingsBoard() {
   const [flashId, setFlashId] = useState<string | null>(null);
   const [prefill, setPrefill] = useState<{ convId: string; name: string; phone: string } | null>(null);
 
+  
+  // Відкрили з push-сповіщення про запис (/admin?day=2026-12-20) — показуємо той день
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const d = params.get('day');
+    if (!d || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
+    setDay(d);
+    params.delete('day');
+    const q = params.toString();
+    window.history.replaceState(null, '', window.location.pathname + (q ? `?${q}` : ''));
+  }, []);
+
   // Завантажуємо записи, блокування, відкриті дні й години роботи
   const load = useCallback(async () => {
     const from = zonedTimeToUtc(days[0], '00:00', tz).toISOString();

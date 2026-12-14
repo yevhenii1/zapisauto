@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useAdminT } from '@/lib/admin-i18n';
+import { useLang } from '@/lib/i18n';
 import { useShop } from '../ShopContext';
 
 type State = 'loading' | 'hidden' | 'ios' | 'denied' | 'off' | 'on' | 'justOn';
@@ -24,6 +25,7 @@ const isStandalone = () =>
 export function PushBanner() {
   const shop = useShop();
   const t = useAdminT();
+  const { lang } = useLang();
   const [state, setState] = useState<State>('loading');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
@@ -32,6 +34,7 @@ export function PushBanner() {
     const j = sub.toJSON();
     const { error } = await createClient().rpc('owner_push_subscribe', {
       p_shop: shop.id, p_endpoint: j.endpoint, p_p256dh: j.keys?.p256dh, p_auth: j.keys?.auth, p_ua: navigator.userAgent,
+      p_lang: lang,   // сповіщення приходитимуть мовою панелі
     });
     if (error) throw error;
   }

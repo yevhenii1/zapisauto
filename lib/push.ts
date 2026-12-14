@@ -1,10 +1,11 @@
 import webpush from 'web-push';
 import { createAdminClient } from '@/lib/supabase/admin';
+import type { Lang } from '@/lib/types';
 
 // Надсилання push-сповіщень. ЛИШЕ сервер: використовує приватний ключ VAPID і секретний ключ Supabase.
 
 export interface PushPayload { title: string; body: string; url: string; tag?: string; icon?: string }
-interface Sub { id: string; endpoint: string; p256dh: string; auth: string }
+interface Sub { id: string; endpoint: string; p256dh: string; auth: string; lang: Lang }
 
 let ready = false;
 function setup() {
@@ -16,17 +17,16 @@ function setup() {
   ready = true;
 }
 
-// Надіслати на всі пристрої. Підписки, які телефон уже відкликав (404/410), видаляємо з бази
-export async function sendToSubs(subs: Sub[], payload: PushPayload) {
+// Надіслати на всі пристрої, кожному — його мовою. Підписки, які телефон уже відкликав (404/410), видаляємо
+export async function sendToSubs(subs: Sub[], build: (lang: Lang) => PushPayload) {
   if (!subs.length) return { sent: 0, failed: 0 };
   setup();
-  const body = JSON.stringify(payload);
   const dead: string[] = [];
   let sent = 0;
   await Promise.all(subs.map(async (s) => {
     try {
-      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, body,
-        { TTL: 60 * 60 * 24, urgency: 'high' });
+      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
+        JSON.stringify(build(s.lang ?? 'pl')), { TTL: 60 * 60 * 24, urgency: 'high' });
       sent++;
     } catch (e) {
       const code = (e as { statusCode?: number }).statusCode;
@@ -39,8 +39,8 @@ export async function sendToSubs(subs: Sub[], payload: PushPayload) {
 }
 
 // Усі пристрої власника цього СТО
-export async function sendToShop(shopId: string, payload: PushPayload) {
+export async function sendToShop(shopId: string, build: (lang: Lang) => PushPayload) {
   const { data } = await createAdminClient().from('push_subscriptions')
-    .select('id, endpoint, p256dh, auth').eq('shop_id', shopId);
-  return sendToSubs((data ?? []) as Sub[], payload);
+    .select('id, endpoint, p256dh, auth, lang').eq('shop_id', shopId);
+  return sendToSubs((data ?? []) as Sub[], build);
 }
