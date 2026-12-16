@@ -79,6 +79,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true, skipped: 'other table' });
   } catch (e) {
     console.error('[push] notify', e);
-    return NextResponse.json({ error: 'send' }, { status: 500 });
+    // Текст помилки видно в Supabase (net._http_response) — без ключів, лише опис, напр. "VAPID keys are not set"
+    return NextResponse.json({ error: 'send', detail: cut(String((e as Error)?.message ?? e), 200) }, { status: 500 });
   }
 }
