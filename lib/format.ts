@@ -40,14 +40,19 @@ export function mapsUrl(shop: Pick<Shop, 'maps_url' | 'address'>) {
   return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(shop.address ?? '');
 }
 
-// Кольори майстерні як CSS-змінні
-// function luminance(hex: string) {
-//   const n = parseInt(hex.slice(1), 16);
-//   return [n >> 16, (n >> 8) & 255, n & 255]
-//     .map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); })
-//     .reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
-// }
+// Змішати колір із білим у JS (замість CSS color-mix, якого не знають старі Android-браузери)
+function mixWhite(hex: string, pct: number): string {
+  const m = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return `color-mix(in srgb, ${hex} ${pct}%, white)`;
+  const h = m[1].length === 3 ? m[1].split('').map((c) => c + c).join('') : m[1];
+  const ch = (i: number) => {
+    const c = parseInt(h.slice(i, i + 2), 16);
+    return Math.round(c * pct / 100 + 255 * (1 - pct / 100)).toString(16).padStart(2, '0');
+  };
+  return `#${ch(0)}${ch(2)}${ch(4)}`;
+}
 
+// Кольори майстерні як CSS-змінні
 export function themeVars(shop: Pick<Shop, 'primary_color' | 'bg_color'>): CSSProperties {
   const v: Record<string, string> = {
     '--primary': shop.primary_color,
@@ -58,7 +63,7 @@ export function themeVars(shop: Pick<Shop, 'primary_color' | 'bg_color'>): CSSPr
     v['--bg'] = shop.bg_color;
     v['--ink'] = dark ? '#F1F3F5' : '#16191C';
     v['--muted'] = dark ? 'rgba(241,243,245,.7)' : 'rgba(22,25,28,.64)';
-    v['--surface'] = `color-mix(in srgb, ${shop.bg_color} ${dark ? 86 : 35}%, white)`;
+    v['--surface'] = mixWhite(shop.bg_color, dark ? 86 : 35);
     v['--line'] = dark ? 'rgba(255,255,255,.16)' : 'rgba(0,0,0,.13)';
   }
   return v as CSSProperties;
