@@ -1,4 +1,5 @@
-import webpush from 'web-push';
+// web-push — бібліотека CommonJS без default-експорту, тому беремо потрібні функції за назвою
+import { sendNotification, setVapidDetails } from 'web-push';
 import { createAdminClient } from '@/lib/supabase/admin';
 import type { Lang } from '@/lib/types';
 
@@ -13,7 +14,7 @@ function setup() {
   const pub = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
   const priv = process.env.VAPID_PRIVATE_KEY;
   if (!pub || !priv) throw new Error('VAPID keys are not set');
-  webpush.setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:admin@zapisauto.pl', pub, priv);
+  setVapidDetails(process.env.VAPID_SUBJECT || 'mailto:admin@zapisauto.pl', pub, priv);
   ready = true;
 }
 
@@ -25,7 +26,7 @@ export async function sendToSubs(subs: Sub[], build: (lang: Lang) => PushPayload
   let sent = 0;
   await Promise.all(subs.map(async (s) => {
     try {
-      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
+        await sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
         JSON.stringify(build(s.lang ?? 'pl')), { TTL: 60 * 60 * 24, urgency: 'high' });
       sent++;
     } catch (e) {
