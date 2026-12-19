@@ -83,7 +83,7 @@ export async function POST(req: Request) {
   for (const [i, img] of ok.entries()) {
     const ext = img.mime.includes('jpeg') ? 'jpg' : img.mime.includes('webp') ? 'webp' : 'png';
     const path = `${shop.id}/gen/${id}-${i}.${ext}`;
-    const { error } = await admin.storage.from('branding').upload(path, img.bytes, { contentType: img.mime, upsert: true });
+    const { error } = await admin.storage.from('branding').upload(path, img.bytes, { contentType: img.mime, upsert: true, cacheControl: '31536000' });
     if (!error) paths.push(path);
     else console.error('[ai] upload error:', error.message);
   }

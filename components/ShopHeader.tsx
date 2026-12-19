@@ -1,4 +1,5 @@
 'use client';
+import Image from 'next/image';
 import { useLang } from '@/lib/i18n';
 import { initials, mapsUrl } from '@/lib/format';
 import type { Shop } from '@/lib/types';
@@ -11,7 +12,9 @@ export function Logo({ shop, size }: { shop: HeaderShop; size?: number }) {
   const style = size ? { width: size, height: size, fontSize: size * 0.43 } : undefined;
   return (
     <div className="logo" style={style}>
-      {shop.logo_url ? <img src={shop.logo_url} alt="" /> : initials(shop.name)}
+      {shop.logo_url
+        ? <Image src={shop.logo_url} alt="" width={128} height={128} sizes="128px" />
+        : initials(shop.name)}
     </div>
   );
 }
@@ -39,7 +42,13 @@ export function ShopActions({ shop }: { shop: HeaderShop }) {
 export function ShopHeader({ shop, season }: { shop: HeaderShop; season?: RealSeason | null }) {
   return (
     <>
-      {shop.cover_url && <div className="cover" style={{ backgroundImage: `url("${shop.cover_url}")` }} />}
+      {/* Обкладинка — найбільша картинка сторінки (LCP). next/image: завантажується першою (priority),
+          стискається у WebP/AVIF під розмір екрана й довго кешується */}
+      {shop.cover_url && (
+        <div className="cover">
+          <Image src={shop.cover_url} alt="" fill priority sizes="(max-width: 560px) 100vw, 520px" />
+        </div>
+      )}
       <header className={shop.cover_url ? 'shop withCover' : 'shop'}>
         {season && <SeasonDeco season={season} />}
         <Logo shop={shop} />
@@ -53,5 +62,3 @@ export function ShopHeader({ shop, season }: { shop: HeaderShop; season?: RealSe
     </>
   );
 }
-
-
