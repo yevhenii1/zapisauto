@@ -9,6 +9,7 @@ import { Logo } from '@/components/ShopHeader';
 import { ShopProvider } from './ShopContext';
 import { OwnerChatProvider } from './_chat/OwnerChat';
 import { PushBanner } from './_push/PushBanner';
+import { InstallBanner } from './_push/InstallBanner';
 
 // Іконки розділів (обведення, колір береться з тексту)
 const ICONS = {
@@ -90,9 +91,11 @@ export function AdminShell({ shop, children }: { shop: Shop; children: React.Rea
         </div>
       </nav>
 
-      {/* Чат: кругла кнопка внизу праворуч + список розмов (доступні з будь-якого розділу) */}
-            {/* «Увімкнути сповіщення» — поки не увімкнені на цьому пристрої */}
+      {/* «Увімкнути сповіщення» — поки не увімкнені на цьому пристрої */}
+      <InstallBanner />
       <PushBanner />
+
+      {/* Чат: кругла кнопка внизу праворуч + список розмов (доступні з будь-якого розділу) */}
       <OwnerChatProvider>{children}</OwnerChatProvider>
     </ShopProvider>
   );

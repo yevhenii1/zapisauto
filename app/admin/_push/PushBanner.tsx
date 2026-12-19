@@ -42,8 +42,9 @@ export function PushBanner() {
   useEffect(() => {
     (async () => {
       const supported = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
-      if (!supported) { setState(isIos() && !isStandalone() ? 'ios' : 'hidden'); return; }
-      if (isIos() && !isStandalone()) { setState('ios'); return; }
+      // iPhone поза головним екраном: пояснює InstallBanner, тут нічого не показуємо
+      if (isIos() && !isStandalone()) { setState('hidden'); return; }
+      if (!supported) { setState('hidden'); return; }
       const reg = await navigator.serviceWorker.register('/sw.js');
       const sub = await reg.pushManager.getSubscription();
       if (sub && Notification.permission === 'granted') {
