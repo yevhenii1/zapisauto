@@ -4,6 +4,7 @@ import { createClient } from '@/lib/supabase/client';
 import { useLang, type TKey } from '@/lib/i18n';
 import { getChatToken, setChatToken } from '@/lib/chat-storage';
 import { clientPushState, clientPushSubscribe } from '@/lib/client-push';
+import { getClientProfile, saveClientProfile } from '@/lib/client-profile';
 import type { ClientChat, Shop } from '@/lib/types';
 import { Logo } from './ShopHeader';
 
@@ -25,6 +26,14 @@ export function ChatWidget({ shop, visitToken, bottom = 20 }: { shop: ChatShop; 
   const [text, setText] = useState('');
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+
+  // Клієнт уже записувався з цього телефона — підставляємо його ім'я й телефон
+  useEffect(() => {
+    const p = getClientProfile();
+    if (!p) return;
+    setName((v) => v || p.name);
+    setPhone((v) => v || p.phone);
+  }, []);
   const [rodo, setRodo] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<TKey | null>(null);
@@ -130,7 +139,10 @@ export function ChatWidget({ shop, visitToken, bottom = 20 }: { shop: ChatShop; 
         p_slug: shop.slug, p_name: name.trim(), p_phone: phone.trim(), p_lang: lang, p_body: body,
       });
       err = res.error;
-      if (typeof res.data === 'string') { const fresh: string = res.data; tk = fresh; setToken(fresh); setChatToken(shop.slug, fresh); }
+      if (typeof res.data === 'string') {
+        const fresh: string = res.data; tk = fresh; setToken(fresh); setChatToken(shop.slug, fresh);
+        saveClientProfile(name, phone);   // наступного разу не питаємо ім'я й телефон знову
+      }
     } else {
       err = (await supabase.rpc('chat_send', { p_token: tk, p_body: body })).error;
     }

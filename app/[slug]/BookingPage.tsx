@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/client';
 import { errorKey, useLang, type TKey } from '@/lib/i18n';
 import { durationLabel, todayIn, weekdayShort, dayDate, dayLong } from '@/lib/format';
 import { addVisitToken } from '@/lib/visits';
+import { getClientProfile, saveClientProfile } from '@/lib/client-profile';
 import { getChatToken } from '@/lib/chat-storage';
 import { ChatWidget } from '@/components/ChatWidget';
 import { ClientInstall } from '@/components/ClientInstall';
@@ -31,6 +32,14 @@ export function BookingPage({ shop, services: allServices, isOwner, season }: {
   const [slot, setSlot] = useState<Slot | null>(null);
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
+
+  // Клієнт уже записувався з цього телефона — підставляємо його ім'я й телефон
+  useEffect(() => {
+    const p = getClientProfile();
+    if (!p) return;
+    setName((v) => v || p.name);
+    setPhone((v) => v || p.phone);
+  }, []);
   const [phoneTouched, setPhoneTouched] = useState(false);
   const [comment, setComment] = useState('');
   const [rodo, setRodo] = useState(false);
@@ -84,6 +93,7 @@ export function BookingPage({ shop, services: allServices, isOwner, season }: {
       return;
     }
     addVisitToken(shop.slug, row.cancel_token);
+    saveClientProfile(name, phone);
     // Якщо клієнт уже писав у чат — прив'язуємо розмову до нового запису
     const chatToken = getChatToken(shop.slug);
     if (chatToken) await supabase.rpc('chat_link_booking', { p_token: chatToken, p_visit: row.cancel_token });
