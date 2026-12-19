@@ -14,7 +14,11 @@ drop policy if exists "branding owner update" on storage.objects;
 drop policy if exists "branding owner delete" on storage.objects;
 drop policy if exists "branding owner read"   on storage.objects;
 
+-- Планувальник нагадувань (якщо є)
+do $$ begin perform cron.unschedule('zapisauto-push-reminders'); exception when others then null; end $$;
+
 -- Таблиці (разом із їхніми політиками, тригерами й індексами)
+drop table if exists public.client_push        cascade;
 drop table if exists public.push_subscriptions cascade;
 drop table if exists public.messages       cascade;
 drop table if exists public.conversations  cascade;
@@ -40,7 +44,7 @@ begin
                         'get_visit', 'cancel_visit', 'owner_create_booking', 'shop_defaults',
                         'shops_protect', 'ai_quota', 'ai_used', 'ai_usage', 'ai_start',
                         '_chat_post', 'chat_start', 'chat_open_visit', 'chat_link_booking', 'chat_send',
-                        'chat_get', 'chat_unread', 'owner_chat_send', 'owner_chat_read', 'owner_chat_for_booking', 'owner_chat_link', 'owner_push_subscribe')
+                        'chat_get', 'chat_unread', 'owner_chat_send', 'owner_chat_read', 'owner_chat_for_booking', 'owner_chat_link', 'owner_push_subscribe', 'push_notify', 'client_push_subscribe', 'push_reminders')
   loop
     execute 'drop function if exists ' || f.sig || ' cascade';
   end loop;

@@ -8,9 +8,10 @@ import { visitDateTime } from '@/lib/format';
 import { addVisitToken } from '@/lib/visits';
 import type { Visit } from '@/lib/types';
 import { LangSwitch } from '@/components/LangSwitch';
-import { Logo, ShopActions } from '@/components/ShopHeader';
 import { BackButton } from '@/components/BackButton';
+import { Logo, ShopActions } from '@/components/ShopHeader';
 import { ChatWidget } from '@/components/ChatWidget';
+import { RemindCard } from '@/components/RemindCard';
 
 export function VisitView({ visit, token, isNew }: { visit: Visit; token: string; isNew: boolean }) {
   const { t, lang } = useLang();
@@ -72,6 +73,7 @@ export function VisitView({ visit, token, isNew }: { visit: Visit; token: string
               {visit.comment && row(t('dComment'), visit.comment)}
             </dl>
             <ShopActions shop={{ ...shop }} />
+            {visit.status === 'confirmed' && new Date(visit.starts_at).getTime() > Date.now() && <RemindCard slug={shop.slug} token={token} />}
           </>
         )}
 
@@ -96,7 +98,8 @@ export function VisitView({ visit, token, isNew }: { visit: Visit; token: string
         )}
         {error && <p className="err">{error}</p>}
       </div>
-       {/* Чат щодо цього візиту */}
+
+      {/* Чат щодо цього візиту */}
       <ChatWidget shop={shop} visitToken={token} />
     </main>
   );

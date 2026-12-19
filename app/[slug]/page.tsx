@@ -3,9 +3,9 @@ import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { SHOP_PUBLIC_FIELDS, type Service, type Shop } from '@/lib/types';
 import { themeVars } from '@/lib/format';
-import { BookingPage } from './BookingPage';
 import { activeSeason, SEASON_TINT } from '@/lib/season';
 import { BRAND_FONTS } from '@/lib/fonts';
+import { BookingPage } from './BookingPage';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,7 +13,9 @@ type Props = { params: Promise<{ slug: string }> };
 
 async function loadShop(slug: string) {
   const supabase = await createClient();
-  const { data: shop } = await supabase.from('shops').select(`${SHOP_PUBLIC_FIELDS}, owner_id`).eq('slug', slug).maybeSingle<Shop & {owner_id: string}>();
+  const { data: shop } = await supabase
+    .from('shops').select(`${SHOP_PUBLIC_FIELDS}, owner_id`).eq('slug', slug)
+    .maybeSingle<Shop & { owner_id: string }>();
   return { supabase, shop };
 }
 
@@ -21,7 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const { shop } = await loadShop(slug);
   return shop
-    ? { title: shop.name, description: shop.address ?? undefined, manifest: `/api/manifest/${shop.slug}` }
+    ? {
+        title: shop.name, description: shop.address ?? undefined,
+        // Сторінку СТО можна встановити на телефон як застосунок (своя назва й іконка)
+        manifest: `/api/manifest/${shop.slug}`,
+        appleWebApp: { capable: true, title: shop.name.slice(0, 30) },
+        icons: { apple: `/api/icon/${shop.slug}?s=180` },
+      }
     : { title: 'ZapisAuto' };
 }
 
@@ -31,6 +39,7 @@ export default async function ShopPage({ params }: Props) {
   const { supabase, shop } = await loadShop(slug);
   if (!shop) notFound();
 
+  // Власник цієї майстерні бачить угорі перемикач «Клієнт / Власник»
   const { data: { user } } = await supabase.auth.getUser();
   const isOwner = user?.id === shop.owner_id;
 

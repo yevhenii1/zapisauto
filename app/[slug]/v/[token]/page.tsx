@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { themeVars } from '@/lib/format';
@@ -5,7 +6,21 @@ import type { Visit } from '@/lib/types';
 import { VisitView } from './VisitView';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { robots: { index: false } };
+// Сторінка візиту теж належить застосунку СТО: якщо клієнт додасть її на екран — та сама назва й іконка
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const supabase = await createClient();
+  const { data: shop } = await supabase.from('shops').select('name').eq('slug', slug).maybeSingle();
+  return {
+    robots: { index: false },
+    ...(shop ? {
+      title: shop.name,
+      manifest: `/api/manifest/${slug}`,
+      appleWebApp: { capable: true, title: shop.name.slice(0, 30) },
+      icons: { apple: `/api/icon/${slug}?s=180` },
+    } : {}),
+  };
+}
 
 type Props = {
   params: Promise<{ slug: string; token: string }>;

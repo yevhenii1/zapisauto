@@ -3,6 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useLang, type TKey } from '@/lib/i18n';
 import { getChatToken, setChatToken } from '@/lib/chat-storage';
+import { clientPushState, clientPushSubscribe } from '@/lib/client-push';
 import type { ClientChat, Shop } from '@/lib/types';
 import { Logo } from './ShopHeader';
 
@@ -28,6 +29,9 @@ export function ChatWidget({ shop, visitToken, bottom = 20 }: { shop: ChatShop; 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<TKey | null>(null);
   const box = useRef<HTMLDivElement>(null);
+  const [pushAsk, setPushAsk] = useState(false);       // «Сповістити, коли СТО відповість?»
+  const [pushNote, setPushNote] = useState(false);     // «🔔 Сповістимо вас про відповідь»
+  const pushNoKey = `zapisauto-chatpush-no-${shop.slug}`;
 
   // Токен з телефона (якщо клієнт уже писав цій майстерні)
   useEffect(() => { setToken(getChatToken(shop.slug)); }, [shop.slug]);
@@ -41,12 +45,46 @@ export function ChatWidget({ shop, visitToken, bottom = 20 }: { shop: ChatShop; 
   async function openChat() {
     setOpen(true);
     setError(null);
-    let tk = token;
+    let tk = token ?? getChatToken(shop.slug);
     if (visitToken) {
       const { data } = await supabase.rpc('chat_open_visit', { p_visit: visitToken });
       if (typeof data === 'string') { tk = data; setToken(data); setChatToken(shop.slug, data); }
     }
     if (tk) load(tk);
+    // Сповіщення вже дозволені — тихо прив'язуємо цю розмову до телефона
+    if (tk && clientPushState() === 'granted') clientPushSubscribe(shop.slug, lang, false).catch(() => {});
+  }
+
+  // Натиснули на сповіщення «СТО відповіло» → сторінка відкривається з ?chat=1 → одразу відкриваємо чат
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get('chat') !== '1') return;
+    url.searchParams.delete('chat');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    openChat();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Після повідомлення клієнта: дозвіл є — прив'язуємо мовчки; ще не питали — пропонуємо
+  function afterSend() {
+    const st = clientPushState();
+    if (st === 'granted') { clientPushSubscribe(shop.slug, lang, false).catch(() => {}); return; }
+    let said = false;
+    try { said = !!localStorage.getItem(pushNoKey); } catch { /* ignore */ }
+    if (st === 'default' && !said) setPushAsk(true);
+  }
+
+  async function enablePush() {
+    setPushAsk(false);
+    try {
+      const st = await clientPushSubscribe(shop.slug, lang, true);
+      if (st === 'granted') { setPushNote(true); setTimeout(() => setPushNote(false), 5000); }
+    } catch (e) { console.error('[push] chat', e); }
+  }
+
+  function noPush() {
+    setPushAsk(false);
+    try { localStorage.setItem(pushNoKey, '1'); } catch { /* ignore */ }
   }
 
   // Оновлення: часто, коли відкрито; рідко (лише лічильник), коли закрито. На фоні вкладки — пауза
@@ -100,6 +138,7 @@ export function ChatWidget({ shop, visitToken, bottom = 20 }: { shop: ChatShop; 
     if (err || !tk) { setError(err?.message?.includes('rate') ? 'chatRate' : 'chatErr'); return; }
     setText('');
     load(tk);
+    afterSend();
   }
 
   const time = (iso: string) => new Date(iso).toLocaleTimeString(lang === 'uk' ? 'uk-UA' : lang === 'ru' ? 'ru-RU' : 'pl-PL', { hour: '2-digit', minute: '2-digit' });
@@ -165,6 +204,16 @@ export function ChatWidget({ shop, visitToken, bottom = 20 }: { shop: ChatShop; 
         </div>
       )}
 
+      {pushAsk && (
+        <div className="cwPush">
+          <span>🔔 {t('chatPushQ')}</span>
+          <button type="button" className="btnSm pushOn" onClick={enablePush}>{t('chatPushYes')}</button>
+          <button type="button" className="cwPushX" aria-label={t('chatClose')} onClick={noPush}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+      )}
+      {pushNote && <p className="cwPushOk">{t('chatPushOn')}</p>}
       {error && <p className="err" style={{ margin: '0 12px 6px' }}>{t(error)}</p>}
       <div className="cwInp">
         <input className="field" placeholder={t('chatPh')} maxLength={1000} value={text}

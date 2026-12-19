@@ -5,15 +5,17 @@ import { createClient } from '@/lib/supabase/client';
 import { errorKey, useLang, type TKey } from '@/lib/i18n';
 import { durationLabel, todayIn, weekdayShort, dayDate, dayLong } from '@/lib/format';
 import { addVisitToken } from '@/lib/visits';
+import { getChatToken } from '@/lib/chat-storage';
+import { ChatWidget } from '@/components/ChatWidget';
+import { ClientInstall } from '@/components/ClientInstall';
 import type { Parts, Service, Shop } from '@/lib/types';
+import type { RealSeason } from '@/lib/season';
 import { TopBar } from '@/components/TopBar';
 import { ShopHeader } from '@/components/ShopHeader';
 import { MyVisits } from './MyVisits';
-import type { RealSeason } from '@/lib/season';
-import { getChatToken } from '@/lib/chat-storage';
-import { ChatWidget } from '@/components/ChatWidget';
 
 type Slot = { slot: string; starts_at: string };
+
 export function BookingPage({ shop, services: allServices, isOwner, season }: {
   shop: Shop; services: Service[]; isOwner: boolean; season: RealSeason | null;
 }) {
@@ -35,7 +37,7 @@ export function BookingPage({ shop, services: allServices, isOwner, season }: {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<TKey | null>(null);
 
-   // Сезонна послуга — першою і з позначкою (лише коли сезонне оформлення увімкнене)
+  // Сезонна послуга — першою і з позначкою (лише коли сезонне оформлення увімкнене)
   const seasonSvcId = season ? shop.season_service_id : null;
   const services = useMemo(() => {
     const top = allServices.find((s) => s.id === seasonSvcId);
@@ -82,7 +84,7 @@ export function BookingPage({ shop, services: allServices, isOwner, season }: {
       return;
     }
     addVisitToken(shop.slug, row.cancel_token);
-        // Якщо клієнт уже писав у чат — прив'язуємо розмову до нового запису
+    // Якщо клієнт уже писав у чат — прив'язуємо розмову до нового запису
     const chatToken = getChatToken(shop.slug);
     if (chatToken) await supabase.rpc('chat_link_booking', { p_token: chatToken, p_visit: row.cancel_token });
     router.push(`/${shop.slug}/v/${row.cancel_token}?new=1`);
@@ -97,6 +99,7 @@ export function BookingPage({ shop, services: allServices, isOwner, season }: {
     <main className="app">
       <TopBar slug={isOwner ? shop.slug : undefined} view="client" />
       <ShopHeader shop={shop} season={season} />
+      <ClientInstall slug={shop.slug} />
       <MyVisits slug={shop.slug} timezone={shop.timezone} />
 
       <h2>{t('service')}</h2>
@@ -104,7 +107,7 @@ export function BookingPage({ shop, services: allServices, isOwner, season }: {
         {services.map((s) => (
           <button key={s.id} type="button" aria-pressed={svcId === s.id}
                   onClick={() => { setSvcId(s.id); setParts(null); setError(null); }}>
-                        <span>
+            <span>
               {s.id === seasonSvcId && <em className="seasonTag">{t('seasonTag')}</em>}
               {s.name}<small>{durationLabel(s.duration_min, t as (k: string) => string)}</small>
             </span>
@@ -182,6 +185,8 @@ export function BookingPage({ shop, services: allServices, isOwner, season }: {
           {busy ? t('booking') : t('book')}
         </button>
       </div>
+
+      {/* Кнопка чату стоїть над нижньою панеллю з «Zarezerwuj» */}
       <ChatWidget shop={shop} bottom={124} />
     </main>
   );

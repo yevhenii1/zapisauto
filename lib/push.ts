@@ -18,15 +18,17 @@ function setup() {
   ready = true;
 }
 
+type SubTable = 'push_subscriptions' | 'client_push';
+
 // Надіслати на всі пристрої, кожному — його мовою. Підписки, які телефон уже відкликав (404/410), видаляємо
-export async function sendToSubs(subs: Sub[], build: (lang: Lang) => PushPayload) {
+export async function sendToSubs(subs: Sub[], build: (lang: Lang) => PushPayload, table: SubTable = 'push_subscriptions') {
   if (!subs.length) return { sent: 0, failed: 0 };
   setup();
   const dead: string[] = [];
   let sent = 0;
   await Promise.all(subs.map(async (s) => {
     try {
-        await sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
+      await sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
         JSON.stringify(build(s.lang ?? 'pl')), { TTL: 60 * 60 * 24, urgency: 'high' });
       sent++;
     } catch (e) {
@@ -35,7 +37,7 @@ export async function sendToSubs(subs: Sub[], build: (lang: Lang) => PushPayload
       else console.error('[push] send error', code, (e as Error).message);
     }
   }));
-  if (dead.length) await createAdminClient().from('push_subscriptions').delete().in('id', dead);
+  if (dead.length) await createAdminClient().from(table).delete().in('id', dead);
   return { sent, failed: subs.length - sent };
 }
 
@@ -44,4 +46,20 @@ export async function sendToShop(shopId: string, build: (lang: Lang) => PushPayl
   const { data } = await createAdminClient().from('push_subscriptions')
     .select('id, endpoint, p256dh, auth, lang').eq('shop_id', shopId);
   return sendToSubs((data ?? []) as Sub[], build);
+}
+
+// Пристрої клієнта: за записом і/або розмовою. Один телефон може бути прив'язаний до обох —
+// тоді надсилаємо йому лише одне сповіщення
+export async function sendToClient(target: { bookingId?: string | null; conversationId?: string | null },
+                                   build: (lang: Lang) => PushPayload) {
+  const or = [
+    target.bookingId ? `booking_id.eq.${target.bookingId}` : null,
+    target.conversationId ? `conversation_id.eq.${target.conversationId}` : null,
+  ].filter(Boolean).join(',');
+  if (!or) return { sent: 0, failed: 0 };
+  const { data } = await createAdminClient().from('client_push')
+    .select('id, endpoint, p256dh, auth, lang').or(or);
+  const seen = new Set<string>();
+  const subs = ((data ?? []) as Sub[]).filter((s) => !seen.has(s.endpoint) && !!seen.add(s.endpoint));
+  return sendToSubs(subs, build, 'client_push');
 }
