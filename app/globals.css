@@ -180,7 +180,7 @@ textarea.field { resize: vertical; min-height: 76px; }
 .sheet h2 { margin-top: 0; }
 .sheet .field { background: var(--bg); }
 .sheetBtns { display: grid; gap: 8px; margin-top: 18px; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
 
 /* ===== Панель власника: розділ «Послуги» ===== */
 .item .ord { display: flex; flex-direction: column; gap: 2px; flex: none; }
@@ -238,7 +238,8 @@ textarea.field { resize: vertical; min-height: 76px; }
 .dayHead .btnSm { padding: 6px 12px; font-size: 14px; }
 .dayGrid { margin-top: 10px; }
 .slotsSm { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.slotsSm button { position: relative; min-width: 0; padding: 9px 0; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface);
+.slotsSm button { position: relative; min-width: 0; height: 58px; padding: 0 3px; border-radius: 10px; border: 1.5px solid var(--line); background: var(--surface);
+                  display: flex; flex-direction: column; align-items: center; justify-content: center;
                   font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.2; }
 .slotsSm button:not(:disabled):hover { border-color: var(--primary); }
 .slotsSm button small { display: block; font-size: 10px; font-weight: 600; color: var(--muted); }
@@ -399,9 +400,10 @@ textarea.field { resize: vertical; min-height: 76px; }
           font-weight: 700; font-size: 13px; white-space: nowrap; cursor: pointer; }
 
 /* Зайнята година в сітці: підфарбована, з назвою послуги, натискається */
-.slotsSm button.busy { padding: 6px 0; background: color-mix(in srgb, var(--primary) 24%, var(--surface)); border-color: color-mix(in srgb, var(--primary) 60%, var(--line)); }
-.slotsSm button.busy small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; font-weight: 500; color: color-mix(in srgb, var(--ink) 70%, transparent); }
+.slotsSm button.busy { background: color-mix(in srgb, var(--primary) 24%, var(--surface)); border-color: color-mix(in srgb, var(--primary) 60%, var(--line)); }
+.slotsSm button.busy small { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; line-height: 1.15; font-weight: 500; color: color-mix(in srgb, var(--ink) 70%, transparent); }
 .slotsSm button.busy.past { opacity: .55; }
+.slotsSm button.busy small.who { font-weight: 700; color: var(--ink); }
 .slotDot { position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; }
 
 /* Картка запису: нова розкладка, нічого не обрізається на вузькому телефоні */
@@ -465,6 +467,19 @@ textarea.field { resize: vertical; min-height: 76px; }
 .cwPush .pushOn { background: var(--primary); border-color: var(--primary); color: var(--on-primary); padding: 7px 12px; font-size: 14px; flex: none; }
 .cwPushX { width: 32px; height: 32px; flex: none; border: 0; background: none; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
 .cwPushOk { margin: 0 12px 8px; font-size: 13px; color: var(--muted); text-align: center; }
+
+/* Поля часу на iPhone не вилазять за край (Safari дає їм власну ширину) */
+input[type="time"].field { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; text-align: left; }
+input[type="time"].field::-webkit-date-and-time-value { text-align: left; }
+
+/* Без випадкового зуму на телефонах:
+   1) iPhone збільшує сторінку, коли торкаєшся поля з шрифтом менше 16px — на телефонах робимо всі поля 16px;
+   2) подвійний тап більше не збільшує сторінку (кнопки реагують одразу).
+   Зум двома пальцями залишається — він потрібен людям із поганим зором. */
+html { touch-action: manipulation; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+@media (pointer: coarse) {
+  input, select, textarea { font-size: 16px !important; }
+}
 
 /* Запасні кольори для старих браузерів без color-mix() (старий Chrome на Android, Android WebView).
    Без цього фон сторінки ставав прозорим, і світлий текст темної теми зливався з білим. */

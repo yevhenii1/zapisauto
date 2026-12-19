@@ -45,7 +45,7 @@ export function DayGrid({ day, tz, hours, stations, bookings, blocks, unread, on
     <div className="dayGrid">
       <div className="slotsSm">
         {slots.map((s) => {
-          // Усі пости зайняті записами → година «зайнята»: показуємо послугу й відкриваємо чат
+          // Усі пости зайняті записами → година «зайнята»: показуємо послугу та ім'я клієнта, відкриваємо чат
           if (!s.blocked && s.used >= stations && s.here.length > 0) {
             const b = s.here[0];
             const dot = s.here.some((x) => (unread[x.id] ?? 0) > 0);
@@ -54,6 +54,7 @@ export function DayGrid({ day, tz, hours, stations, bookings, blocks, unread, on
                       title={`${b.service_name} · ${b.customer_name}`} onClick={() => onBusy(b)}>
                 {s.hm}
                 <small>{b.service_name.split(' ')[0]}</small>
+                <small className="who">{b.customer_name.trim().split(/\s+/)[0]}</small>
                 {dot && <i className="slotDot" />}
               </button>
             );
